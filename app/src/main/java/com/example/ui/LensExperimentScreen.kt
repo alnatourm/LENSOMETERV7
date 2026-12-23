@@ -272,7 +272,8 @@ fun LensExperimentScreen() {
             camera2ControlRef?.let { c2c ->
                 val builder = CaptureRequestOptions.Builder()
                 builder.setCaptureRequestOption(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_OFF)
-                builder.setCaptureRequestOption(CaptureRequest.LENS_FOCUS_DISTANCE, focusDistance)
+                // dioptres = 1 / camera-to-target distance in metres (2.5 = 40 cm)
+                builder.setCaptureRequestOption(CaptureRequest.LENS_FOCUS_DISTANCE, 2.5f)
                 builder.setCaptureRequestOption(CaptureRequest.CONTROL_AE_MODE, CaptureRequest.CONTROL_AE_MODE_ON)
                 builder.setCaptureRequestOption(CaptureRequest.CONTROL_AWB_MODE, CaptureRequest.CONTROL_AWB_MODE_AUTO)
                 c2c.captureRequestOptions = builder.build()
@@ -285,7 +286,7 @@ fun LensExperimentScreen() {
                 val builder = CaptureRequestOptions.Builder()
                 builder.setCaptureRequestOption(CaptureRequest.CONTROL_AE_LOCK, true)
                 builder.setCaptureRequestOption(CaptureRequest.CONTROL_AWB_LOCK, true)
-                c2c.captureRequestOptions = builder.build()
+                c2c.addCaptureRequestOptions(builder.build())
             }
             delay(500)
         }
